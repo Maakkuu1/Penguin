@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para sa Pinakamaganda Kong Love! 🐧❤️</title>
+    <style>
+        :root {
+            --bg-color: #eef7fc;
+            --beak-feet: #ffcb3d;
+            --blush: #ff9aa2;
+            
+            /* Plushie Colors from image.jpeg */
+            --blue-penguin: #a4b3e6;
+            --grey-penguin: #9da3ad;
+            --pink-penguin: #f7a8b8;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Celebrity', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Message Box to Cheer Her Up */
+        .message-card {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 450px;
+            border: 3px solid #b3dbf2;
+        }
+
+        h1 {
+            color: #ff6b81;
+            margin: 0 0 15px 0;
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: #57606f;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin: 0;
+            white-space: pre-line; /* Keeps your line breaks perfect */
+        }
+
+        /* Stage and Penguins */
+        .stage {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            height: 260px;
+            margin-bottom: 40px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .penguin-container {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Miniso-Style Round Chibi Penguin Design from image.jpeg */
+        .penguin {
+            width: 140px;
+            height: 150px;
+            border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        /* Specific Plushie Colors */
+        #p1 .penguin { background: var(--blue-penguin); }
+        #p2 .penguin { background: var(--grey-penguin); }
+        #p3 .penguin { background: var(--pink-penguin); }
+
+        /* The signature white chubby face/belly mask */
+        .penguin::after {
+            content: '';
+            position: absolute;
+            width: 114px;
+            height: 120px;
+            background: #ffffff;
+            bottom: 4px;
+            left: 13px;
+            border-radius: 50% 50% 47% 47% / 45% 45% 55% 55%;
+            z-index: 1;
+        }
+
+        /* Eyes: Happy Squinty Arcs (^^) */
+        .eyes {
+            position: absolute;
+            top: 42px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 34px;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+
+        .eye {
+            width: 14px;
+            height: 14px;
+            border: 3.5px solid #333;
+            border-radius: 50%;
+            border-bottom: transparent !important;
+            border-left: transparent !important;
+            border-right: transparent !important;
+            transform: rotate(-180deg);
+        }
+
+        /* Soft Blushing Cheeks */
+        .cheeks {
+            position: absolute;
+            top: 54px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .cheek {
+            width: 18px;
+            height: 12px;
+            background: var(--blush);
+            opacity: 0.7;
+            border-radius: 50%;
+        }
+
+        /* Smooth Flat Plushie Beak */
+        .beak {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 15px;
+            background: var(--beak-feet);
+            border-radius: 40% 40% 50% 50% / 50% 50% 50% 50%;
+            z-index: 4;
+            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Soft Stubby Flippers */
+        .flipper {
+            position: absolute;
+            width: 32px;
+            height: 65px;
+            top: 55px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            z-index: 2;
+            transition: transform 0.2s ease;
+        }
+
+        #p1 .flipper { background: var(--blue-penguin); }
+        #p2 .flipper { background: var(--grey-penguin); }
+        #p3 .flipper { background: var(--pink-penguin); }
+
+        .flipper.left {
+            left: -12px;
+            transform-origin: right top;
+            transform: rotate(25deg);
+        }
+
+        .flipper.right {
+            right: -12px;
+            transform-origin: left top;
+            transform: rotate(-25deg);
+        }
+
+        /* Round Flat Feet */
+        .feet {
+            position: absolute;
+            bottom: -6px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 18px;
+            box-sizing: border-box;
+            z-index: 0;
+        }
+
+        .foot {
+            width: 40px;
+            height: 18px;
+            background: var(--beak-feet);
+            border-radius: 50% 50% 40% 40%;
+        }
+
+        /* Soft floor shadow */
+        .shadow {
+            width: 120px;
+            height: 14px;
+            background: rgba(164, 190, 214, 0.4);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -12px;
+            left: 10px;
+            z-index: -1;
+        }
+
+        /* Buttons Styling */
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 600px;
+        }
+
+        button {
+            background-color: #fff;
+            color: #ff6b81;
+            border: 3px solid #ff6b81;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: inherit;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #ff6b81;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 107, 129, 0.2);
+        }
+
+        /* --- DANCE ANIMATIONS --- */
+        .dance-waddle {
+            animation: waddle 0.6s infinite alternate ease-in-out;
+        }
+        @keyframes waddle {
+            0% { transform: translateY(0) rotate(-6deg); }
+            100% { transform: translateY(-12px) rotate(6deg); }
+        }
+        .dance-waddle .flipper.left { animation: flap-l 0.3s infinite alternate; }
+        .dance-waddle .flipper.right { animation: flap-r 0.3s infinite alternate 0.15s; }
+
+        .dance-spin {
+            animation: spin 1.2s infinite ease-in-out;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .dance-hop {
+            animation: hop 0.4s infinite alternate ease-out;
+        }
+        @keyframes hop {
+            0% { transform: translateY(0) scaleY(0.85); }
+            100% { transform: translateY(-30px) scaleY(1.05); }
+        }
+        .dance-hop .flipper.left { transform: rotate(150deg); }
+        .dance-hop .flipper.right { transform: rotate(-150deg); }
+
+        @keyframes flap-l { 0% { transform: rotate(20deg); } 100% { transform: rotate(90deg); } }
+        @keyframes flap-r { 0% { transform: rotate(-20deg); } 100% { transform: rotate(-90deg); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Updated Personal Message Card -->
+    <div class="message-card">
+        <h1>Hi love, ❤️</h1>
+        <p>I miss you kaya ito muna anak mo nasayaw at mga kasama niya 
+
+        mwah mwah 😘</p>
+    </div>
+
+    <!-- The Miniso Penguin Trio Layout -->
+    <div class="stage">
+        <!-- Blue/Purple Penguin -->
+        <div class="penguin-container" id="p1">
+            <div class="penguin">
+                <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+                <div class="cheeks"><div class="cheek"></div><div class="cheek"></div></div>
+                <div class="beak"></div>
+                <div class="flipper left"></div>
+                <div class="flipper right"></div>
+                <div class="feet"><div class="foot"></div><div class="foot"></div></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+
+        <!-- Grey Penguin -->
+        <div class="penguin-container" id="p2">
+            <div class="penguin">
+                <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+                <div class="cheeks"><div class="cheek"></div><div class="cheek"></div></div>
+                <div class="beak"></div>
+                <div class="flipper left"></div>
+                <div class="flipper right"></div>
+                <div class="feet"><div class="foot"></div><div class="foot"></div></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+
+        <!-- Pink Penguin -->
+        <div class="penguin-container" id="p3">
+            <div class="penguin">
+                <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+                <div class="cheeks"><div class="cheek"></div><div class="cheek"></div></div>
+                <div class="beak"></div>
+                <div class="flipper left"></div>
+                <div class="flipper right"></div>
+                <div class="feet"><div class="foot"></div><div class="foot"></div></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Buttons -->
+    <div class="controls">
+        <button onclick="changeDance('waddle')">Plushie Waddle 🐧</button>
+        <button onclick="changeDance('spin')">Cute Twirl 🌀</button>
+        <button onclick="changeDance('hop')">Happy Hops ✨</button>
+        <button onclick="changeDance('freestyle')" style="border-color: #2ecc71; color: #2ecc71;">Freestyle Mix! 🕺</button>
+        <button onclick="changeDance('stop')" style="border-color: #95a5a6; color: #95a5a6;">Rest Time 💤</button>
+    </div>
+
+    <script>
+        const penguins = [
+            document.getElementById('p1'),
+            document.getElementById('p2'),
+            document.getElementById('p3')
+        ];
+
+        function clearDances() {
+            penguins.forEach(p => {
+                p.classList.remove('dance-waddle', 'dance-spin', 'dance-hop');
+            });
+        }
+
+        function changeDance(type) {
+            clearDances();
+            if (type === 'stop') return;
+
+            if (type === 'freestyle') {
+                const dances = ['dance-waddle', 'dance-spin', 'dance-hop'];
+                penguins.forEach(p => {
+                    const randomDance = dances[Math.floor(Math.random() * dances.length)];
+                    p.classList.add(randomDance);
+                });
+            } else {
+                penguins.forEach(p => {
+                    p.classList.add(`dance-${type}`);
+                });
+            }
+        }
+
+        // Starts moving as soon as she opens it!
+        window.onload = () => { changeDance('waddle'); };
+    </script>
+</body>
+</html>
